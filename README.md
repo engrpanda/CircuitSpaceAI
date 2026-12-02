@@ -21,18 +21,31 @@ Design a circuit, validate it live, get production-ready firmware, and simulate 
 
 ---
 
-## Download
+## Get Started
 
-**[⬇ Download CircuitSpace AI for Windows (Beta)](https://github.com/engrpanda/CircuitSpaceAI/releases/latest)**
-&nbsp;·&nbsp; [All releases](https://github.com/engrpanda/CircuitSpaceAI/releases)
+Use it two ways. Pick what suits you.
 
-1. Download `CircuitSpace-AI_0.1.0-beta_x64-setup.exe` from the latest release.
-2. Run it. No admin rights are needed and it installs for your user only.
+| | 🌐 **Browser** | 💻 **Desktop app (Windows)** |
+|---|---|---|
+| **Get it** | **[Open CircuitSpace AI →](https://circuitspace-ai.vercel.app)** | **[Download the beta →](https://github.com/engrpanda/CircuitSpaceAI/releases/latest)** |
+| **Install** | Nothing, just open the link | One installer, no admin rights |
+| **Design, wire, validate** | ✅ | ✅ |
+| **Code generation and simulation** | ✅ | ✅ |
+| **Offline assistant recipes** | ✅ | ✅ |
+| **AI assistant (your own key)** | ✅ | ✅ |
+| **Works with no internet** | ❌ needs the page loaded | ✅ fully offline (Uno, Nano, Mega) |
+| **Upload to a board over USB** | ❌ | ✅ PlatformIO is bundled |
+| **Native file dialogs** | ❌ | ✅ |
+
+**Not sure?** Start in the browser to try it, then install the desktop app when you want to flash a real board.
+
+### Installing the desktop app
+1. Download `CircuitSpace-AI_0.1.0-beta_x64-setup.exe` from the [latest release](https://github.com/engrpanda/CircuitSpaceAI/releases/latest).
+2. Run it. It installs for your user only.
 3. If Windows shows **"Windows protected your PC"**, click **More info → Run anyway**. The beta isn't code-signed yet, so Windows shows this for any new unsigned app.
 
-**Works fully offline for Arduino Uno, Nano and Mega.** PlatformIO and the AVR toolchain are bundled, so compiling and uploading need nothing else installed. ESP32 boards download their (large) toolchain the first time you upload.
-
-Prefer to verify? Compare the installer's SHA-256 with `SHA256SUMS.txt` on the release. macOS is planned.
+PlatformIO and the AVR toolchain are bundled, so Uno, Nano and Mega uploads need nothing else installed. ESP32 boards download their large toolchain the first time you upload.
+Verify the download by comparing its SHA-256 with `SHA256SUMS.txt` on the release. macOS is planned.
 
 ---
 
@@ -168,11 +181,11 @@ pin tree ─┘   (undo/redo,    ├─→ pin tree
 | Testing | Vitest, Testing Library (300 tests) |
 | Tooling | oxlint, Prettier |
 
-## Runs Two Ways
+## Browser vs Desktop
 
 | | What you get |
 |---|---|
-| **Browser** | Everything except USB upload |
+| **Browser** ([open it](https://circuitspace-ai.vercel.app)) | Everything except USB upload |
 | **Desktop (Windows installer)** | Adds USB upload and native file dialogs, with PlatformIO bundled |
 
 ## Keyboard Shortcuts
@@ -191,7 +204,7 @@ CircuitSpace AI is in **beta**.
 
 - ✅ Design, wiring, validation, code generation, simulation and the offline assistant are working
 - ✅ Generated sketches compile end-to-end to real firmware
-- ✅ Windows desktop installer with bundled PlatformIO (see [Download](#download))
+- ✅ Windows desktop installer with bundled PlatformIO (see [Get Started](#get-started))
 - ⚠️ USB flashing has **not yet been tested on physical hardware**
 
 ## Contact
