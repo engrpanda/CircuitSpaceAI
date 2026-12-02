@@ -227,6 +227,19 @@ CircuitSpace AI is in **beta**.
 - ✅ Generated sketches compile end-to-end to real firmware
 - ✅ Windows desktop installer with bundled PlatformIO (see [Get Started](#get-started))
 
+## About
+
+> **Find the mistake here. Not after you've soldered it.**
+
+CircuitSpace AI pairs an AI assistant with a real Arduino/ESP32 simulator. Describe a circuit, watch it actually run, and catch the wiring mistake in the browser instead of on the bench. It exists because the gap between "I have an idea" and "I know if it works" should be minutes, not a trip to the parts drawer.
+
+### Who built this
+**[engrpanda](https://github.com/engrpanda)**, an electronics engineer (ECE, ECT) who builds robotics and embedded systems and bridges hardware with software to turn ideas into working prototypes. CircuitSpace AI grew out of that same habit: wanting to validate a circuit before committing a single wire to a breadboard.
+
+*"Just a simple guy who loves panda and building stuff."*
+
+---
+
 ## Credits
 
 CircuitSpace AI is built on real hardware artwork and open-source software.

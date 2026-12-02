@@ -117,6 +117,14 @@
   .credit h3{font-size:1.1rem;margin-bottom:6px}.credit p{color:var(--muted);font-size:.92rem}
   .fine{max-width:760px;margin:22px auto 0;text-align:center;color:var(--muted);font-size:.85rem}
   .fine a{color:var(--cyan)}
+
+  .about{max-width:760px;margin:0 auto;text-align:center}
+  .about .quote{font-size:clamp(1.5rem,3.4vw,2.2rem);font-weight:800;line-height:1.2;margin-bottom:18px}
+  .about p{color:var(--muted);font-size:1.03rem}
+  .dev{max-width:760px;margin:34px auto 0;background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:16px;padding:26px 28px;text-align:left}
+  .dev strong{font-size:1.15rem}.dev .role{display:block;color:var(--cyan);font-size:.85rem;margin:2px 0 10px}
+  .dev p{color:var(--muted);font-size:.95rem}.dev .tag{font-style:italic;margin-top:10px}
+  .dev a{color:var(--cyan);display:inline-block;margin-top:12px;font-size:.9rem}
   footer{border-top:1px solid var(--line);padding:34px 0;color:var(--muted);text-align:center;font-size:.9rem}
   footer a{color:var(--cyan)}
   @media(max-width:860px){
@@ -138,6 +146,8 @@
       <li><a href="#library">Parts</a></li>
       <li><a href="#start">Get started</a></li>
       <li><a href="#how">How it works</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#credits">Credits</a></li>
     </ul>
     <a class="btn primary sm" href="https://circuitspace-ai.vercel.app">Open the app</a>
   </div>
@@ -299,6 +309,23 @@
     <div class="stack">
       <span>React 19</span><span>TypeScript</span><span>Vite</span><span>React Flow</span><span>Zod</span>
       <span>Tauri 2 (Rust)</span><span>PlatformIO</span><span>Supabase</span><span>Vitest</span>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap">
+    <h2>About</h2>
+    <div class="about" style="margin-top:28px">
+      <p class="quote">Find the mistake here.<br><span class="grad">Not after you've soldered it.</span></p>
+      <p>CircuitSpace AI pairs an AI assistant with a real Arduino/ESP32 simulator. Describe a circuit, watch it actually run, and catch the wiring mistake in the browser instead of on the bench. It exists because the gap between &ldquo;I have an idea&rdquo; and &ldquo;I know if it works&rdquo; should be minutes, not a trip to the parts drawer.</p>
+    </div>
+    <div class="dev">
+      <strong>Who built this: engrpanda</strong>
+      <span class="role">Electronics engineer (ECE, ECT)</span>
+      <p>Builds robotics and embedded systems, and bridges hardware with software to turn ideas into working prototypes. CircuitSpace AI grew out of that same habit: wanting to validate a circuit before committing a single wire to a breadboard.</p>
+      <p class="tag">&ldquo;Just a simple guy who loves panda and building stuff.&rdquo;</p>
+      <a href="https://engrpanda.github.io/" target="_blank" rel="noopener">engrpanda.github.io &rarr;</a>
     </div>
   </div>
 </section>
