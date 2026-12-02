@@ -21,6 +21,21 @@ Design a circuit, validate it live, get production-ready firmware, and simulate 
 
 ---
 
+## Download
+
+**[⬇ Download CircuitSpace AI for Windows (Beta)](https://github.com/engrpanda/CircuitSpaceAI/releases/latest)**
+&nbsp;·&nbsp; [All releases](https://github.com/engrpanda/CircuitSpaceAI/releases)
+
+1. Download `CircuitSpace-AI_0.1.0-beta_x64-setup.exe` from the latest release.
+2. Run it. No admin rights are needed and it installs for your user only.
+3. If Windows shows **"Windows protected your PC"**, click **More info → Run anyway**. The beta isn't code-signed yet, so Windows shows this for any new unsigned app.
+
+**Works fully offline for Arduino Uno, Nano and Mega.** PlatformIO and the AVR toolchain are bundled, so compiling and uploading need nothing else installed. ESP32 boards download their (large) toolchain the first time you upload.
+
+Prefer to verify? Compare the installer's SHA-256 with `SHA256SUMS.txt` on the release. macOS is planned.
+
+---
+
 ## Why CircuitSpace AI
 
 Most circuit tools make you do everything by hand, or hand everything to an AI you can't check. CircuitSpace sits in the middle:
@@ -158,7 +173,7 @@ pin tree ─┘   (undo/redo,    ├─→ pin tree
 | | What you get |
 |---|---|
 | **Browser** | Everything except USB upload |
-| **Desktop (Tauri)** | Adds USB upload and native file dialogs |
+| **Desktop (Windows installer)** | Adds USB upload and native file dialogs, with PlatformIO bundled |
 
 ## Keyboard Shortcuts
 
@@ -176,6 +191,7 @@ CircuitSpace AI is in **beta**.
 
 - ✅ Design, wiring, validation, code generation, simulation and the offline assistant are working
 - ✅ Generated sketches compile end-to-end to real firmware
+- ✅ Windows desktop installer with bundled PlatformIO (see [Download](#download))
 - ⚠️ USB flashing has **not yet been tested on physical hardware**
 
 ## Contact
