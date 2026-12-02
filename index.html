@@ -109,6 +109,14 @@
   .bar{flex:1;height:3px;background:var(--line);border-radius:3px;margin:0 16px;overflow:hidden}
   .bar i{display:block;height:100%;width:0;background:var(--grad);transition:width .3s}
   @media(max-width:860px){.arrow{display:none}.slide{flex-basis:160px}.slide .im{height:180px}}
+
+  .credits{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px;max-width:900px;margin:0 auto}
+  .credit{display:block;background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:16px;padding:24px;transition:.25s}
+  .credit:hover{border-color:var(--violet);transform:translateY(-3px)}
+  .credit .lic{display:inline-block;font-size:.72rem;letter-spacing:.08em;color:var(--cyan);border:1px solid var(--line);border-radius:999px;padding:2px 10px;margin-bottom:10px}
+  .credit h3{font-size:1.1rem;margin-bottom:6px}.credit p{color:var(--muted);font-size:.92rem}
+  .fine{max-width:760px;margin:22px auto 0;text-align:center;color:var(--muted);font-size:.85rem}
+  .fine a{color:var(--cyan)}
   footer{border-top:1px solid var(--line);padding:34px 0;color:var(--muted);text-align:center;font-size:.9rem}
   footer a{color:var(--cyan)}
   @media(max-width:860px){
@@ -295,10 +303,30 @@
   </div>
 </section>
 
+<section id="credits" style="padding-top:0">
+  <div class="wrap">
+    <h2>Credits</h2>
+    <p class="sub">Built on real hardware artwork and open-source software.</p>
+    <div class="credits">
+      <a class="credit" href="https://github.com/wokwi/wokwi-elements" target="_blank" rel="noopener">
+        <span class="lic">MIT LICENSE</span>
+        <h3>wokwi-elements</h3>
+        <p>Real artwork for boards, breadboards and common parts, including the Arduino Uno, resistor colour bands and most sensor modules.</p>
+      </a>
+      <a class="credit" href="https://fritzing.org" target="_blank" rel="noopener">
+        <span class="lic">CC BY-SA 3.0</span>
+        <h3>Fritzing</h3>
+        <p>Breadboard-view graphics for the parts wokwi-elements doesn't cover: the KY sensor series, batteries, relays, diodes and other discretes.</p>
+      </a>
+    </div>
+    <p class="fine">The part images on this page are captures of the app's component library and include this artwork. Fritzing artwork is reused and credited under <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0</a>. Thank you to the maintainers of React, Vite, React Flow, Zod, Tauri, PlatformIO and Supabase.</p>
+  </div>
+</section>
+
 <footer>
   <div class="wrap">
     <p><b>CircuitSpace AI</b> is in beta.</p>
-    <p style="margin-top:8px">Built by <a href="https://github.com/engrpanda">@engrpanda</a> · <a href="https://github.com/engrpanda/CircuitSpaceAI">GitHub</a> · <a href="https://github.com/engrpanda/CircuitSpaceAI/releases">Releases</a></p>
+    <p style="margin-top:8px">Built by <a href="https://github.com/engrpanda">@engrpanda</a> · Artwork by <a href="https://github.com/wokwi/wokwi-elements">Wokwi</a> and <a href="https://fritzing.org">Fritzing</a> · <a href="https://github.com/engrpanda/CircuitSpaceAI">GitHub</a> · <a href="https://github.com/engrpanda/CircuitSpaceAI/releases">Releases</a></p>
   </div>
 </footer>
 

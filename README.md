@@ -227,6 +227,30 @@ CircuitSpace AI is in **beta**.
 - ✅ Generated sketches compile end-to-end to real firmware
 - ✅ Windows desktop installer with bundled PlatformIO (see [Get Started](#get-started))
 
+## Credits
+
+CircuitSpace AI is built on real hardware artwork and open-source software.
+
+### Part artwork
+Every board, sensor and module is drawn from real hardware artwork, not stock icons.
+
+| Source | License | Used for |
+|---|---|---|
+| [**wokwi-elements**](https://github.com/wokwi/wokwi-elements) by Wokwi | MIT | Boards, breadboards and common parts, including the Arduino Uno, resistor colour bands and most sensor modules |
+| [**Fritzing**](https://fritzing.org) core parts library | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) | Breadboard-view graphics for the parts wokwi-elements doesn't cover: the KY sensor series, batteries, relays, diodes and other discretes |
+
+The part images in `assets/parts/` are captures of the app's component library, so they include this artwork. Fritzing artwork is reused and credited under the same CC BY-SA 3.0 terms.
+
+### Built with
+[React](https://react.dev) · [Vite](https://vitejs.dev) · [React Flow](https://reactflow.dev) · [Zod](https://zod.dev) · [Tauri](https://tauri.app) · [PlatformIO](https://platformio.org) · [Supabase](https://supabase.com) · [Vitest](https://vitest.dev)
+
+Thank you to every maintainer and contributor behind these projects.
+
+### Built by
+**[@engrpanda](https://github.com/engrpanda)** · [engrpanda.github.io](https://engrpanda.github.io/)
+
+---
+
 ## Contact
 
 Built by [@engrpanda](https://github.com/engrpanda). Feedback and ideas are welcome, so open an issue.
