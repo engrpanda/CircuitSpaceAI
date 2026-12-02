@@ -266,4 +266,6 @@ Thank you to every maintainer and contributor behind these projects.
 
 ## Contact
 
-Built by [@engrpanda](https://github.com/engrpanda). Feedback and ideas are welcome, so open an issue.
+Questions or suggestions? Email **[support@engrpanda.com](mailto:support@engrpanda.com)**, or open an [issue](https://github.com/engrpanda/CircuitSpaceAI/issues).
+
+Built by [@engrpanda](https://github.com/engrpanda).
