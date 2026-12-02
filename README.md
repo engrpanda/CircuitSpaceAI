@@ -146,7 +146,7 @@ The desktop app builds a temporary PlatformIO project from the generated sketch 
 |---|---|
 | **119** | components in the library |
 | **4** | boards: Arduino Uno, Nano, Mega 2560, ESP32 DevKit |
-| **113** | parts and modules to wire up |
+| **115** | parts, modules and breadboards to wire up |
 | **9** | categories |
 | **15** | Arduino libraries understood by the code generator and simulator |
 | **12** | AI providers, plus any OpenAI-compatible endpoint |
@@ -156,7 +156,7 @@ The desktop app builds a temporary PlatformIO project from the generated sketch 
 ### Boards (4)
 Arduino Uno · Arduino Nano · Arduino Mega 2560 · ESP32 DevKit
 
-### Parts and modules by category (115 besides boards)
+### Parts and modules by category (115)
 
 | Category | Count | Examples |
 |---|---:|---|
