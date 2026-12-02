@@ -1,49 +1,99 @@
-# CircuitSpace AI
+<div align="center">
 
-**An AI-assisted visual circuit editor for Arduino and ESP32.**
-Place components, wire them up, and CircuitSpace validates the circuit and writes the firmware for you.
+# ⚡ CircuitSpace AI
 
-> This repository is a public overview of the project. The source code is maintained privately.
+### Describe it. Watch it actually run.
+
+**An AI-assisted visual circuit studio for Arduino and ESP32.**
+Design a circuit, validate it live, get production-ready firmware, and simulate it, all in your browser.
+
+![Status](https://img.shields.io/badge/status-beta-blueviolet)
+![Boards](https://img.shields.io/badge/boards-Uno%20%7C%20Nano%20%7C%20Mega%20%7C%20ESP32-00b4d8)
+![Works offline](https://img.shields.io/badge/works-offline-brightgreen)
+![Bring your own key](https://img.shields.io/badge/AI-bring%20your%20own%20key-orange)
+![Tests](https://img.shields.io/badge/tests-300%20passing-success)
+
+![CircuitSpace AI home](assets/home.png)
+
+</div>
+
+> **Note:** this repository is the public showcase for CircuitSpace AI. The source code is maintained privately.
 
 ---
 
-## Overview
+## Why CircuitSpace AI
 
-CircuitSpace AI turns circuit design into a single, tight loop:
+Most circuit tools make you do everything by hand, or hand everything to an AI you can't check. CircuitSpace sits in the middle:
 
-**describe a circuit → AI builds it → edit it visually → validate → generate code → upload to hardware**
+- **The AI proposes, you decide.** Every change, from a recipe or an AI model, arrives as a reviewable diff. Nothing touches your circuit until you approve it.
+- **The engine is the authority.** A validation engine, not the AI, decides whether a circuit is safe. Errors block upload.
+- **No account, no install, no lock-in.** It runs in the browser, works with no API key, and your circuits stay on your machine.
 
-The AI is **optional**. The canvas, pin tree, validation and code generation all work with no API key and no internet. Even the assistant has an **Offline** mode that builds common circuits from built-in recipes.
+## The Core Loop
 
-## Key Features
+```
+describe a circuit → AI builds it → edit it visually → validate → generate code → simulate → upload to hardware
+```
 
-### Visual circuit canvas
-- Click-to-place component library with search by name, category and keyword
+---
+
+## Screenshots
+
+### The studio
+Component library, live sketch, canvas, inspector, pin tree and validation in one workspace.
+
+![Studio](assets/studio.png)
+
+### Review every change before it lands
+Both the offline recipes and the AI produce the same diff view: what's added, changed and removed.
+
+![Review diff](assets/review-diff.png)
+
+### Run it before you build it
+Simulate the generated sketch against the circuit, with a serial monitor and speed control.
+
+![Simulation](assets/simulation.png)
+
+### Bring your own AI
+Choose a provider, follow the step-by-step key guide, and test the connection.
+
+![AI providers](assets/ai-providers.png)
+
+---
+
+## Features
+
+### 🎛️ Visual circuit canvas
+- Searchable component library across boards, prototyping, output, passive, input, sensors, displays, modules and power
 - Drag-to-wire between colour-coded pins (digital, analog, PWM, power, ground, passive)
-- Fritzing-style manual wire routing: pull bends out of a wire, snap them square, straighten back to automatic routing
-- Context menus, full undo/redo, and continuous autosave with restore
+- Fritzing-style manual routing: pull bends out of a wire, snap them square, straighten back to automatic routing
+- **Realistic** and **Schematic** views of the same circuit
+- Full undo/redo, context menus, and continuous autosave with restore
 
-### Pin Tree
-- An alternative to dragging: connect pins from a dropdown, which is easier on boards with many pins
-- Unused pins are dimmed; conflicts are flagged immediately
+### 🌲 Pin Tree
+Connect pins from a dropdown instead of dragging, which is faster on boards with many pins. Unused pins are dimmed and conflicts are flagged immediately.
 
-### Live validation
-Seven rules run as you wire, including:
+### ✅ Live validation
+Rules run as you wire, including:
 - LED driven from a digital pin with no series resistor
-- Component voltage rating exceeded by the pin it is on
-- 5V / 3V3 shorted to ground
+- Component voltage rating exceeded by the pin it's on
+- 5V or 3V3 shorted straight to ground
 - Two components fighting over one pin
 - Power budget exceeded
 
-**Errors block upload; warnings don't.** The gate is enforced in the upload code path itself, not just the UI.
+**Errors block upload; warnings don't.** The gate is enforced in the upload code path itself, not just in the UI.
 
-### Live code generation
-- The sketch regenerates on every change: a live view of the circuit, not a one-off export
-- Code for LED, push button, potentiometer, piezo buzzer, servo (SG90), HC-SR04 and DHT11, with no AI needed
-- Variable names follow your component labels; pin numbering follows the active board (Uno or ESP32 GPIO)
-- Anything without a code pattern is called out, never silently ignored
+### 💻 Live code generation
+- The sketch regenerates on every change, as a live view of the circuit rather than a one-off export
+- Variable names follow your component labels, and pin numbering follows the active board (Uno pins or ESP32 GPIOs)
+- Anything without a code pattern is called out in the editor, never silently ignored
+- Copy it, download it, or edit it
 
-### Assistant: offline and AI
+### 🧪 Built-in simulation
+Run the sketch against the circuit with a serial monitor, step-through, reset and adjustable speed, to catch mistakes before you solder.
+
+### 🤖 Assistant: offline *and* AI
+
 | | Offline | AI |
 |---|---|---|
 | Needs an API key | No | Yes |
@@ -51,29 +101,35 @@ Seven rules run as you wire, including:
 | Builds | Fixed recipes | Anything you can describe |
 | Result | Identical every time | Varies per run |
 
-Both modes propose changes into the **same diff review**. Nothing touches your circuit until you approve it.
+**Offline recipes** build real circuits with no key and no network: blink an LED, read a push button, read a potentiometer, sweep a servo, measure distance, read temperature and humidity. They place a board if one is missing, skip pins that are already wired, avoid the Uno's serial pins, and respect the active board.
 
-**Offline recipes:** blink an LED, read a push button, read a potentiometer, sweep a servo, measure distance, read temperature and humidity.
+**AI mode** works with Google Gemini, Groq, OpenRouter, Mistral, Claude, OpenAI, xAI, DeepSeek, Together, Ollama, LM Studio, and any OpenAI-compatible endpoint. Keys stay in your browser and are sent only to the provider you choose. Local providers keep everything on your machine.
 
-**AI providers:** Google Gemini, Groq, OpenRouter, Mistral, Claude (Anthropic), OpenAI, xAI, DeepSeek, Together, Ollama, LM Studio, and any OpenAI-compatible endpoint. Keys stay in your browser and are only sent to the provider you choose. Local providers keep everything on your machine.
+### 🔌 Upload to hardware
+The desktop app builds a temporary PlatformIO project from the generated sketch and flashes your board over USB, only after validation passes.
 
-### Upload to hardware
-The desktop app builds a temporary PlatformIO project from the generated sketch and flashes your board over USB, after validation passes.
+---
 
 ## Supported Hardware
 
-| Boards | Components |
+| Boards | Highlights from the component library |
 |---|---|
-| Arduino Uno | LED, push button, potentiometer, piezo buzzer |
-| ESP32 DevKit | Servo (SG90), HC-SR04, DHT11 |
-| | Resistor, breadboard, jumper wire |
+| Arduino Uno | LEDs, RGB LEDs, NeoPixels, push buttons, potentiometers |
+| Arduino Nano | Servo, stepper and DC motors, relays, motor drivers |
+| Arduino Mega 2560 | HC-SR04, DHT22, MPU6050, gas, sound and heart-rate sensors |
+| ESP32 DevKit | LCD 1602/2004, OLED SSD1306, TFT, 7-segment displays |
+| | RTC, microSD, Bluetooth, RFID, MP3 modules, batteries, breadboards |
+
+Plus the KY series of sensor and module breakouts.
+
+---
 
 ## Design Principles
 
 1. **The AI never draws.** It proposes JSON that is schema-validated before it reaches the engine.
 2. **One mutation path.** Dragging, pin-tree edits, offline recipes and AI changes all go through the same engine, so undo and validation behave identically.
 3. **Validation is a hard gate.** A bypassed button can't reach your hardware.
-4. **Honest tooling.** The AI is not treated as authoritative about electronics; every change is a reviewable diff.
+4. **Honest tooling.** The AI is not treated as authoritative about electronics, so every change is a reviewable diff.
 
 ```
 AI chat  ─┐
@@ -93,6 +149,7 @@ pin tree ─┘   (undo/redo,    ├─→ pin tree
 | Schema validation | Zod |
 | Desktop shell | Tauri 2 (Rust) |
 | Firmware build / flash | PlatformIO |
+| Backend services | Supabase |
 | Testing | Vitest, Testing Library (300 tests) |
 | Tooling | oxlint, Prettier |
 
@@ -102,12 +159,6 @@ pin tree ─┘   (undo/redo,    ├─→ pin tree
 |---|---|
 | **Browser** | Everything except USB upload |
 | **Desktop (Tauri)** | Adds USB upload and native file dialogs |
-
-## Project Status
-
-- Design, wiring, validation, code generation and the assistant are working
-- Generated sketches compile end-to-end to real firmware
-- USB flashing has **not yet been tested on physical hardware**
 
 ## Keyboard Shortcuts
 
@@ -119,6 +170,14 @@ pin tree ─┘   (undo/redo,    ├─→ pin tree
 | `Delete` / `Backspace` | Delete selection |
 | `Esc` | Close menu or dialog |
 
+## Project Status
+
+CircuitSpace AI is in **beta**.
+
+- ✅ Design, wiring, validation, code generation, simulation and the offline assistant are working
+- ✅ Generated sketches compile end-to-end to real firmware
+- ⚠️ USB flashing has **not yet been tested on physical hardware**
+
 ## Contact
 
-Built by [engrpanda](https://github.com/engrpanda).
+Built by [@engrpanda](https://github.com/engrpanda). Feedback and ideas are welcome, so open an issue.
