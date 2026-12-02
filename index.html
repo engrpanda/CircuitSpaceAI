@@ -88,6 +88,27 @@
   .stack span{border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:8px 16px;font-size:.88rem;color:var(--muted)}
   .stat{display:flex;gap:38px;justify-content:center;flex-wrap:wrap;margin-top:36px}
   .stat div{text-align:center}.stat b{display:block;font-size:2rem}.stat small{color:var(--muted)}
+
+  /* ---------- parts carousel ---------- */
+  .chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:26px}
+  .chip{font:inherit;font-size:.86rem;color:var(--muted);background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:7px 15px;cursor:pointer;transition:.2s}
+  .chip:hover{border-color:var(--violet);color:var(--text)}
+  .chip.on{background:var(--grad);color:#05060f;border-color:transparent;font-weight:700}
+  .chip em{font-style:normal;opacity:.7;margin-left:5px;font-size:.8rem}
+  .car{position:relative}
+  .track{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:6px 4px 18px;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+  .track::-webkit-scrollbar{height:8px}.track::-webkit-scrollbar-thumb{background:var(--line);border-radius:8px}
+  .slide{flex:0 0 190px;scroll-snap-align:start;border-radius:14px;overflow:hidden;transition:.25s;display:flex;flex-direction:column;margin:0}
+  .slide:hover{transform:translateY(-4px);filter:drop-shadow(0 12px 26px rgba(124,92,255,.35))}
+  .slide .im{height:210px;display:flex;align-items:center;justify-content:center}
+  .slide img{max-width:100%;max-height:100%;object-fit:contain}
+  .arrow{position:absolute;top:calc(50% - 34px);width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:rgba(14,16,48,.92);color:var(--text);font-size:1.2rem;cursor:pointer;z-index:2;transition:.2s}
+  .arrow:hover{border-color:var(--violet);background:var(--violet)}
+  .arrow.l{left:-10px}.arrow.r{right:-10px}
+  .meta{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:.88rem;margin-top:6px}
+  .bar{flex:1;height:3px;background:var(--line);border-radius:3px;margin:0 16px;overflow:hidden}
+  .bar i{display:block;height:100%;width:0;background:var(--grad);transition:width .3s}
+  @media(max-width:860px){.arrow{display:none}.slide{flex-basis:160px}.slide .im{height:180px}}
   footer{border-top:1px solid var(--line);padding:34px 0;color:var(--muted);text-align:center;font-size:.9rem}
   footer a{color:var(--cyan)}
   @media(max-width:860px){
@@ -106,6 +127,7 @@
     <ul>
       <li><a href="#features">Features</a></li>
       <li><a href="#screens">Screenshots</a></li>
+      <li><a href="#library">Parts</a></li>
       <li><a href="#start">Get started</a></li>
       <li><a href="#how">How it works</a></li>
     </ul>
@@ -193,6 +215,20 @@
   </div>
 </section>
 
+<section id="library">
+  <div class="wrap">
+    <h2>The parts library</h2>
+    <p class="sub"><b id="cnt">119</b> real components: boards, modules, sensors, displays, motors and more. Wire any of them on the canvas and the engine validates the circuit.</p>
+    <div class="chips" id="chips" role="tablist" aria-label="Part categories"></div>
+    <div class="car">
+      <button class="arrow l" id="prev" aria-label="Previous">‹</button>
+      <div class="track" id="track" tabindex="0" aria-label="Parts carousel"></div>
+      <button class="arrow r" id="next" aria-label="Next">›</button>
+    </div>
+    <div class="meta"><span id="pos">1 / 119</span><div class="bar"><i id="fill"></i></div><span id="catname">All parts</span></div>
+  </div>
+</section>
+
 <section id="start">
   <div class="wrap">
     <h2>Get started</h2>
@@ -261,10 +297,55 @@
 
 <footer>
   <div class="wrap">
-    <p><b>CircuitSpace AI</b> is in beta. USB flashing has not yet been tested on physical hardware.</p>
+    <p><b>CircuitSpace AI</b> is in beta.</p>
     <p style="margin-top:8px">Built by <a href="https://github.com/engrpanda">@engrpanda</a> · <a href="https://github.com/engrpanda/CircuitSpaceAI">GitHub</a> · <a href="https://github.com/engrpanda/CircuitSpaceAI/releases">Releases</a></p>
   </div>
 </footer>
 
+<script>
+(async()=>{
+  const data=await (await fetch('assets/parts/parts.json')).json();
+  const order=['Boards','Prototyping','Output','Input','Sensor','Display','Module','Passive','Power'];
+  const track=document.getElementById('track'), chips=document.getElementById('chips');
+  const pos=document.getElementById('pos'), fill=document.getElementById('fill'), catname=document.getElementById('catname');
+  let cur='All', timer=null, hover=false;
+  const label=c=>c==='All'?'All parts':c;
+  function render(){
+    const list=cur==='All'?data:data.filter(d=>d.c===cur);
+    track.innerHTML=list.map(d=>`<figure class="slide" title="${d.n} (${d.p} pins)"><div class="im"><img decoding="async" src="assets/parts/${d.i}.webp" alt="${d.n}, ${d.p} pins" width="190" height="210"></div></figure>`).join('');
+    track.scrollTo({left:0,behavior:'auto'});
+    catname.textContent=label(cur);
+    update();
+  }
+  function update(){
+    const slides=track.children.length; if(!slides)return;
+    const w=track.firstElementChild.getBoundingClientRect().width+16;
+    const idx=Math.min(slides,Math.round(track.scrollLeft/w)+1);
+    pos.textContent=idx+' / '+slides;
+    const max=track.scrollWidth-track.clientWidth;
+    fill.style.width=(max>0?Math.min(100,track.scrollLeft/max*100):100)+'%';
+  }
+  const counts={All:data.length}; data.forEach(d=>counts[d.c]=(counts[d.c]||0)+1);
+  ['All',...order].forEach(c=>{
+    const b=document.createElement('button'); b.className='chip'+(c===cur?' on':''); b.setAttribute('role','tab');
+    b.innerHTML=label(c)+'<em>'+counts[c]+'</em>';
+    b.onclick=()=>{cur=c;[...chips.children].forEach(x=>x.classList.remove('on'));b.classList.add('on');render()};
+    chips.appendChild(b);
+  });
+  const step=()=>track.firstElementChild.getBoundingClientRect().width+16;
+  const page=()=>Math.max(1,Math.floor(track.clientWidth/step()))*step();
+  document.getElementById('next').onclick=()=>{ if(track.scrollLeft+track.clientWidth>=track.scrollWidth-4) track.scrollTo({left:0}); else track.scrollBy({left:page()}) };
+  document.getElementById('prev').onclick=()=>track.scrollBy({left:-page()});
+  track.addEventListener('scroll',update,{passive:true});
+  track.addEventListener('keydown',e=>{if(e.key==='ArrowRight')track.scrollBy({left:step()});if(e.key==='ArrowLeft')track.scrollBy({left:-step()})});
+  const car=track.parentElement;
+  car.addEventListener('mouseenter',()=>hover=true); car.addEventListener('mouseleave',()=>hover=false);
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+    timer=setInterval(()=>{ if(hover||document.hidden)return;
+      if(track.scrollLeft+track.clientWidth>=track.scrollWidth-4) track.scrollTo({left:0}); else track.scrollBy({left:step()}) },2600);
+  }
+  render();
+})();
+</script>
 </body>
 </html>

@@ -226,7 +226,6 @@ CircuitSpace AI is in **beta**.
 - ✅ Design, wiring, validation, code generation, simulation and the offline assistant are working
 - ✅ Generated sketches compile end-to-end to real firmware
 - ✅ Windows desktop installer with bundled PlatformIO (see [Get Started](#get-started))
-- ⚠️ USB flashing has **not yet been tested on physical hardware**
 
 ## Contact
 
