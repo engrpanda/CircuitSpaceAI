@@ -13,6 +13,8 @@ Design a circuit, validate it live, get production-ready firmware, and simulate 
 ![Bring your own key](https://img.shields.io/badge/AI-bring%20your%20own%20key-orange)
 ![Tests](https://img.shields.io/badge/tests-300%20passing-success)
 
+**[🌐 Website](https://engrpanda.github.io/CircuitSpaceAI/)** &nbsp;·&nbsp; **[▶ Open the app](https://circuitspace-ai.vercel.app)** &nbsp;·&nbsp; **[⬇ Download for Windows](https://github.com/engrpanda/CircuitSpaceAI/releases/latest)**
+
 ![CircuitSpace AI home](assets/home.png)
 
 </div>
@@ -138,17 +140,36 @@ The desktop app builds a temporary PlatformIO project from the generated sketch 
 
 ---
 
+## By the Numbers
+
+| | |
+|---|---|
+| **119** | components in the library |
+| **4** | boards: Arduino Uno, Nano, Mega 2560, ESP32 DevKit |
+| **113** | parts and modules to wire up |
+| **9** | categories |
+| **15** | Arduino libraries understood by the code generator and simulator |
+| **12** | AI providers, plus any OpenAI-compatible endpoint |
+
 ## Supported Hardware
 
-| Boards | Highlights from the component library |
-|---|---|
-| Arduino Uno | LEDs, RGB LEDs, NeoPixels, push buttons, potentiometers |
-| Arduino Nano | Servo, stepper and DC motors, relays, motor drivers |
-| Arduino Mega 2560 | HC-SR04, DHT22, MPU6050, gas, sound and heart-rate sensors |
-| ESP32 DevKit | LCD 1602/2004, OLED SSD1306, TFT, 7-segment displays |
-| | RTC, microSD, Bluetooth, RFID, MP3 modules, batteries, breadboards |
+### Boards (4)
+Arduino Uno · Arduino Nano · Arduino Mega 2560 · ESP32 DevKit
 
-Plus the KY series of sensor and module breakouts.
+### Parts and modules by category (115 besides boards)
+
+| Category | Count | Examples |
+|---|---:|---|
+| **Output** | 35 | LEDs, RGB LEDs, NeoPixels, buzzers, servos, stepper and DC motors, relays, motor drivers |
+| **Sensor** | 24 | HC-SR04, DHT22, MPU6050, gas, sound, heart-rate, flame, hall, load cell |
+| **Input** | 20 | Push buttons, potentiometers, switches, keypads, joystick, rotary encoder |
+| **Module** | 10 | Bluetooth, RFID, MP3 player, RTC, microSD |
+| **Power** | 10 | Batteries and power sources |
+| **Display** | 9 | LCD 1602/2004, OLED SSD1306, TFT, 7-segment |
+| **Passive** | 5 | Resistor, diode, inductor, capacitors |
+| **Prototyping** | 2 | Full and half breadboards |
+
+The library also includes the KY series of sensor and module breakouts.
 
 ---
 
