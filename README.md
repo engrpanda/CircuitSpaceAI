@@ -5,13 +5,13 @@
 ### Describe it. Watch it actually run.
 
 **An AI-assisted visual circuit studio for Arduino and ESP32.**
-Design a circuit, validate it live, get production-ready firmware, and simulate it, all in your browser.
+Design a circuit, validate it live, get production-ready firmware, simulate it, learn with hands-on lessons, and turn it into a PCB, all in your browser.
 
 ![Status](https://img.shields.io/badge/status-beta-blueviolet)
 ![Boards](https://img.shields.io/badge/boards-Uno%20%7C%20Nano%20%7C%20Mega%20%7C%20ESP32-00b4d8)
 ![Works offline](https://img.shields.io/badge/works-offline-brightgreen)
 ![Bring your own key](https://img.shields.io/badge/AI-bring%20your%20own%20key-orange)
-![Tests](https://img.shields.io/badge/tests-300%20passing-success)
+![Tests](https://img.shields.io/badge/tests-2000%2B%20passing-success)
 
 **[🌐 Website](https://engrpanda.github.io/CircuitSpaceAI/)** &nbsp;·&nbsp; **[▶ Open the app](https://circuitspace-ai.vercel.app)** &nbsp;·&nbsp; **[⬇ Download for Windows](https://github.com/engrpanda/CircuitSpaceAI/releases/latest)**
 
@@ -42,12 +42,28 @@ Use it two ways. Pick what suits you.
 **Not sure?** Start in the browser to try it, then install the desktop app when you want to flash a real board.
 
 ### Installing the desktop app
-1. Download `CircuitSpace-AI_0.1.0-beta_x64-setup.exe` from the [latest release](https://github.com/engrpanda/CircuitSpaceAI/releases/latest).
+1. Download `CircuitSpace-AI_0.4.0_x64-setup.exe` from the [latest release](https://github.com/engrpanda/CircuitSpaceAI/releases/latest).
 2. Run it. It installs for your user only.
 3. If Windows shows **"Windows protected your PC"**, click **More info → Run anyway**. The beta isn't code-signed yet, so Windows shows this for any new unsigned app.
+4. From now on the app tells you when a new version is out and installs it for you.
 
 PlatformIO and the AVR toolchain are bundled, so Uno, Nano and Mega uploads need nothing else installed. ESP32 boards download their large toolchain the first time you upload.
 Verify the download by comparing its SHA-256 with `SHA256SUMS.txt` on the release. macOS is planned.
+
+---
+
+## 🚀 New in 0.4.0
+
+Out now in the Windows app, and coming to the browser version next:
+
+- **12 more boards:** ATtiny85, Raspberry Pi Pico and Pico W, ESP32 DevKitC V4, ESP32-S3 DevKitC-1, ESP32-C3 DevKitM-1, ESP32-CAM, and Raspberry Pi 1B+, 2B, 3B, 4B and 5. The microcontrollers simulate and generate code with their own pin names.
+- **GSM modules:** SIM800L, SIM800L V2.0 5V and SIM900A Mini. In the simulator they answer AT commands, "send" SMS (shown in a log, nothing really leaves) and receive texts you type in.
+- **Motors that really turn:** a gear motor through an L298N or L9110 spins forward or backward at its PWM speed ("CW 75%"), and steppers through a ULN2003 or DRV8825 turn at their real speed ("CW 14 RPM"). Swap the wires and they reverse, like on the bench.
+- **DC power adapter** you set to any volts and amps. The checks warn when the voltage is wrong for what it feeds or the parts draw more current than it can give.
+- **Mini breadboard** (170 holes) next to the full and half boards.
+- **New warning** when a motor is wired straight to a board pin instead of through a driver.
+- **Community:** the public board and private feedback in one place, plus a **Part request** post type. Want a part added? Just ask there.
+- A redesigned Lessons page and a lighter layout on phones.
 
 ---
 
@@ -120,7 +136,16 @@ Rules run as you wire, including:
 - Copy it, download it, or edit it
 
 ### 🧪 Built-in simulation
-Run the sketch against the circuit with a serial monitor, step-through, reset and adjustable speed, to catch mistakes before you solder.
+Run the sketch against the circuit with a serial monitor, step-through, reset and adjustable speed, to catch mistakes before you solder. LEDs light, buzzers sound, displays draw and servos move, and sensors get controls you can change while it runs.
+
+### 🎓 Lessons
+Eight hands-on modules, from blinking an LED to an IoT smart home: lights, tone, motors, LCD, ultrasonic, servo and more. Each lesson builds a real circuit in the studio, with quizzes, wiring practice, printable lessons and a certificate at the end. Teachers can write their own lessons and run classes from a teacher dashboard.
+
+### 🧩 PCB view
+Lay the circuit out as a real board. Arduino boards use their real outlines, auto-arrange places the parts, and the factory export produces Gerber and drill files ready for a PCB maker.
+
+### 💬 Community
+A public board for bugs, questions, how-tos and ideas, and a private way to send feedback straight to the maker.
 
 ### 🤖 Assistant: offline *and* AI
 
@@ -144,9 +169,10 @@ The desktop app builds a temporary PlatformIO project from the generated sketch 
 
 | | |
 |---|---|
-| **119** | components in the library |
-| **4** | boards: Arduino Uno, Nano, Mega 2560, ESP32 DevKit |
-| **115** | parts, modules and breadboards to wire up |
+| **121** | components in the library (138 in 0.4.0) |
+| **4** | boards: Arduino Uno, Nano, Mega 2560, ESP32 DevKit (16 in 0.4.0) |
+| **117** | parts, modules and breadboards to wire up |
+| **8** | lesson modules |
 | **9** | categories |
 | **15** | Arduino libraries understood by the code generator and simulator |
 | **12** | AI providers, plus any OpenAI-compatible endpoint |
@@ -156,16 +182,18 @@ The desktop app builds a temporary PlatformIO project from the generated sketch 
 ### Boards (4)
 Arduino Uno · Arduino Nano · Arduino Mega 2560 · ESP32 DevKit
 
-### Parts and modules by category (115)
+**New in 0.4.0:** ATtiny85 · Raspberry Pi Pico / Pico W · ESP32 DevKitC V4 · ESP32-S3 DevKitC-1 · ESP32-C3 DevKitM-1 · ESP32-CAM · Raspberry Pi Zero, 1B+, 2B, 3B, 4B, 5
+
+### Parts and modules by category (117)
 
 | Category | Count | Examples |
 |---|---:|---|
 | **Output** | 35 | LEDs, RGB LEDs, NeoPixels, buzzers, servos, stepper and DC motors, relays, motor drivers |
-| **Sensor** | 24 | HC-SR04, DHT22, MPU6050, gas, sound, heart-rate, flame, hall, load cell |
+| **Sensor** | 25 | HC-SR04, DHT22, MPU6050, gas, sound, heart-rate, flame, hall, load cell |
 | **Input** | 20 | Push buttons, potentiometers, switches, keypads, joystick, rotary encoder |
 | **Module** | 10 | Bluetooth, RFID, MP3 player, RTC, microSD |
 | **Power** | 10 | Batteries and power sources |
-| **Display** | 9 | LCD 1602/2004, OLED SSD1306, TFT, 7-segment |
+| **Display** | 10 | LCD 1602/2004, OLED SSD1306, TFT, 7-segment |
 | **Passive** | 5 | Resistor, diode, inductor, capacitors |
 | **Prototyping** | 2 | Full and half breadboards |
 
@@ -199,7 +227,7 @@ pin tree ─┘   (undo/redo,    ├─→ pin tree
 | Desktop shell | Tauri 2 (Rust) |
 | Firmware build / flash | PlatformIO |
 | Backend services | Supabase |
-| Testing | Vitest, Testing Library (300 tests) |
+| Testing | Vitest, Testing Library (2,000+ tests) |
 | Tooling | oxlint, Prettier |
 
 ## Browser vs Desktop
@@ -224,6 +252,7 @@ pin tree ─┘   (undo/redo,    ├─→ pin tree
 CircuitSpace AI is in **beta**.
 
 - ✅ Design, wiring, validation, code generation, simulation and the offline assistant are working
+- ✅ Lessons, community board and PCB view with factory files
 - ✅ Generated sketches compile end-to-end to real firmware
 - ✅ Windows desktop installer with bundled PlatformIO (see [Get Started](#get-started))
 
@@ -250,7 +279,7 @@ Every board, sensor and module is drawn from real hardware artwork, not stock ic
 | Source | License | Used for |
 |---|---|---|
 | [**wokwi-elements**](https://github.com/wokwi/wokwi-elements) by Wokwi | MIT | Boards, breadboards and common parts, including the Arduino Uno, resistor colour bands and most sensor modules |
-| [**Fritzing**](https://fritzing.org) core parts library | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) | Breadboard-view graphics for the parts wokwi-elements doesn't cover: the KY sensor series, batteries, relays, diodes and other discretes |
+| [**Fritzing**](https://fritzing.org) core parts library | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) | Breadboard-view graphics for the parts wokwi-elements doesn't cover: the KY sensor series, batteries, relays, the DFPlayer Mini, the SIM800L V2 GSM board, diodes and other discretes |
 
 The part images in `assets/parts/` are captures of the app's component library, so they include this artwork. Fritzing artwork is reused and credited under the same CC BY-SA 3.0 terms.
 

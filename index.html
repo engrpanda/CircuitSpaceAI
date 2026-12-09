@@ -145,6 +145,7 @@
     <a class="brand" href="#top"><span class="dot"></span>CIRCUIT SPACE AI <small>BETA</small></a>
     <ul>
       <li><a href="#features">Features</a></li>
+      <li><a href="#next">New</a></li>
       <li><a href="#screens">Screenshots</a></li>
       <li><a href="#library">Parts</a></li>
       <li><a href="#start">Get started</a></li>
@@ -161,7 +162,7 @@
   <div class="wrap">
     <span class="pill">AI-POWERED CIRCUIT DESIGN</span>
     <h1>Describe it.<br><span class="grad">Watch it actually run.</span></h1>
-    <p class="lead">An AI-assisted visual circuit studio for Arduino and ESP32. It picks real parts, wires them, validates the circuit, hands you a ready Arduino sketch and simulates it, so you find the mistake before you solder.</p>
+    <p class="lead">An AI-assisted visual circuit studio for Arduino and ESP32. It picks real parts, wires them, validates the circuit, hands you a ready Arduino sketch and simulates it, so you find the mistake before you solder. Then learn with hands-on lessons, or turn your circuit into a PCB.</p>
     <div class="cta">
       <a class="btn primary" href="https://circuitspace-ai.vercel.app">🌐 Open in your browser</a>
       <a class="btn ghost" href="https://github.com/engrpanda/CircuitSpaceAI/releases/latest">💻 Download for Windows</a>
@@ -190,9 +191,27 @@
       <div class="card"><div class="ic">🎛️</div><h3>Visual circuit canvas</h3><p>Drag-to-wire colour-coded pins, Fritzing-style wire routing, realistic and schematic views, full undo and redo, and continuous autosave.</p></div>
       <div class="card"><div class="ic">✅</div><h3>Live validation</h3><p>Catches an LED with no resistor, over-voltage, 5V shorted to ground, pin conflicts and power budget problems as you wire. Errors block upload.</p></div>
       <div class="card"><div class="ic">💻</div><h3>Live code generation</h3><p>The sketch regenerates on every change. Variable names follow your labels and pin numbers follow the active board.</p></div>
-      <div class="card"><div class="ic">🧪</div><h3>Built-in simulation</h3><p>Run the sketch against your circuit with a serial monitor, step-through and adjustable speed.</p></div>
+      <div class="card"><div class="ic">🧪</div><h3>Built-in simulation</h3><p>Run the sketch against your circuit with a serial monitor, step-through and adjustable speed. LEDs light, displays draw and servos move.</p></div>
+      <div class="card"><div class="ic">🎓</div><h3>Hands-on lessons</h3><p>Eight modules, from blinking an LED to an IoT smart home, with quizzes, wiring practice, printable lessons and certificates. Teachers can run their own classes.</p></div>
+      <div class="card"><div class="ic">🧩</div><h3>PCB view</h3><p>Lay your circuit out as a real board with real Arduino outlines and auto-arrange, then export Gerber and drill files for a PCB maker.</p></div>
+      <div class="card"><div class="ic">💬</div><h3>Community</h3><p>A public board for bugs, questions, how-tos and ideas, and a private way to send feedback straight to the maker.</p></div>
       <div class="card"><div class="ic">🤖</div><h3>Offline and AI assistant</h3><p>Offline recipes build common circuits with no key and no network. Add your own key for Gemini, Claude, OpenAI, Groq, Ollama and more.</p></div>
       <div class="card"><div class="ic">🔌</div><h3>Upload to hardware</h3><p>The desktop app bundles PlatformIO and flashes Uno, Nano and Mega boards over USB, only after validation passes.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="next">
+  <div class="wrap">
+    <h2>New in 0.4.0</h2>
+    <p class="sub">Out now in the Windows app, and coming to the browser version next.</p>
+    <div class="grid">
+      <div class="card"><div class="ic">🧠</div><h3>12 more boards</h3><p>ATtiny85, Raspberry Pi Pico and Pico W, ESP32 DevKitC V4, ESP32-S3, ESP32-C3, ESP32-CAM, and Raspberry Pi 1B+, 2B, 3B, 4B and 5.</p></div>
+      <div class="card"><div class="ic">📱</div><h3>GSM modules</h3><p>SIM800L, SIM800L V2.0 and SIM900A Mini. Send and receive SMS with AT commands in the simulator. Nothing really leaves.</p></div>
+      <div class="card"><div class="ic">⚙️</div><h3>Motors that really turn</h3><p>Gear motors through an L298N or L9110 spin at their PWM speed, and steppers through a ULN2003 or DRV8825 show their real RPM. Swap the wires and they reverse.</p></div>
+      <div class="card"><div class="ic">🔋</div><h3>Adjustable power adapter</h3><p>Set any volts and amps. The checks warn when the voltage is wrong for what it feeds or the parts draw more current than it can give.</p></div>
+      <div class="card"><div class="ic">🍞</div><h3>Mini breadboard</h3><p>The 170-hole board joins the full and half breadboards.</p></div>
+      <div class="card"><div class="ic">📝</div><h3>Part requests</h3><p>Want a part added? Post a part request on the community board.</p></div>
     </div>
   </div>
 </section>
@@ -270,13 +289,13 @@
 
     <div class="two">
       <div class="dl"><h3>🌐 Use it in your browser</h3><p>Nothing to install. Open it and start building.</p><a class="btn primary" href="https://circuitspace-ai.vercel.app">Open CircuitSpace AI</a></div>
-      <div class="dl"><h3>💻 Windows desktop app</h3><p>Beta 0.1.0. Works offline, with PlatformIO bundled.</p><a class="btn ghost" href="https://github.com/engrpanda/CircuitSpaceAI/releases/latest">Download the installer</a></div>
+      <div class="dl"><h3>💻 Windows desktop app</h3><p>Version 0.4.0. Works offline, with PlatformIO bundled, and updates itself.</p><a class="btn ghost" href="https://github.com/engrpanda/CircuitSpaceAI/releases/latest">Download the installer</a></div>
     </div>
 
     <div class="steps">
       <b>Installing the desktop app</b>
       <ol>
-        <li>Download <b>CircuitSpace-AI_0.1.0-beta_x64-setup.exe</b> from the latest release.</li>
+        <li>Download <b>CircuitSpace-AI_0.4.0_x64-setup.exe</b> from the latest release.</li>
         <li>Run it. It installs for your user only and needs no admin rights.</li>
         <li>If Windows shows <b>“Windows protected your PC”</b>, click <b>More info → Run anyway</b>. The beta isn't code-signed yet, so Windows shows this for any new unsigned app.</li>
         <li>ESP32 boards download their large toolchain the first time you upload.</li>
@@ -296,12 +315,12 @@
       <div><h4>Honest tooling</h4><p>The AI isn't treated as authoritative about electronics. Every change is a reviewable diff.</p></div>
     </div>
     <div class="stat">
-      <div><b class="grad">119</b><small>components</small></div>
+      <div><b class="grad">121</b><small>components</small></div>
       <div><b class="grad">4</b><small>boards</small></div>
-      <div><b class="grad">115</b><small>parts &amp; modules</small></div>
+      <div><b class="grad">8</b><small>lesson modules</small></div>
       <div><b class="grad">15</b><small>Arduino libraries</small></div>
       <div><b class="grad">12</b><small>AI providers</small></div>
-      <div><b class="grad">300</b><small>automated tests</small></div>
+      <div><b class="grad">2,000+</b><small>automated tests</small></div>
     </div>
   </div>
 </section>
@@ -347,7 +366,7 @@
       <a class="credit" href="https://fritzing.org" target="_blank" rel="noopener">
         <span class="lic">CC BY-SA 3.0</span>
         <h3>Fritzing</h3>
-        <p>Breadboard-view graphics for the parts wokwi-elements doesn't cover: the KY sensor series, batteries, relays, diodes and other discretes.</p>
+        <p>Breadboard-view graphics for the parts wokwi-elements doesn't cover: the KY sensor series, batteries, relays, the DFPlayer Mini, the SIM800L V2 GSM board, diodes and other discretes.</p>
       </a>
     </div>
     <p class="fine">The part images on this page are captures of the app's component library and include this artwork. Fritzing artwork is reused and credited under <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0</a>. Thank you to the maintainers of React, Vite, React Flow, Zod, Tauri, PlatformIO and Supabase.</p>
