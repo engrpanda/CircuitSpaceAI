@@ -13,7 +13,7 @@ Design a circuit, validate it live, get production-ready firmware, simulate it, 
 ![Bring your own key](https://img.shields.io/badge/AI-bring%20your%20own%20key-orange)
 ![Tests](https://img.shields.io/badge/tests-2000%2B%20passing-success)
 
-**[🌐 Website](https://engrpanda.github.io/CircuitSpaceAI/)** &nbsp;·&nbsp; **[▶ Open the app](https://circuitspace-ai.vercel.app)** &nbsp;·&nbsp; **[⬇ Download for Windows](https://github.com/engrpanda/CircuitSpaceAI/releases/latest)**
+**[🌐 Website](https://engrpanda.github.io/CircuitSpaceAI/)** &nbsp;·&nbsp; **[▶ Open the app](https://circuitspace-ai.vercel.app)** &nbsp;·&nbsp; **[⬇ Download for Windows](https://github.com/engrpanda/CircuitSpaceAI/releases/latest)** &nbsp;·&nbsp; **[☕ Buy me a coffee](https://ko-fi.com/engrpanda)**
 
 ![CircuitSpace AI home](assets/home.png)
 
@@ -292,6 +292,10 @@ Thank you to every maintainer and contributor behind these projects.
 **[@engrpanda](https://github.com/engrpanda)** · [engrpanda.github.io](https://engrpanda.github.io/)
 
 ---
+
+## ☕ Support
+
+If CircuitSpace AI helped you learn or build something, you can **[buy me a coffee on Ko-fi](https://ko-fi.com/engrpanda)**. It's completely optional, and the app stays free either way.
 
 ## Contact
 
