@@ -54,7 +54,7 @@ Verify the download by comparing its SHA-256 with `SHA256SUMS.txt` on the releas
 
 ## 🚀 New in 0.4.0
 
-Out now in the Windows app, and coming to the browser version next:
+Out now in the browser and the Windows app:
 
 - **12 more boards:** ATtiny85, Raspberry Pi Pico and Pico W, ESP32 DevKitC V4, ESP32-S3 DevKitC-1, ESP32-C3 DevKitM-1, ESP32-CAM, and Raspberry Pi 1B+, 2B, 3B, 4B and 5. The microcontrollers simulate and generate code with their own pin names.
 - **GSM modules:** SIM800L, SIM800L V2.0 5V and SIM900A Mini. In the simulator they answer AT commands, "send" SMS (shown in a log, nothing really leaves) and receive texts you type in.
