@@ -183,11 +183,11 @@ The desktop app builds a temporary PlatformIO project from the generated sketch 
 
 | | |
 |---|---|
-| **121** | components in the library (138 in 0.4.0) |
-| **4** | boards: Arduino Uno, Nano, Mega 2560, ESP32 DevKit (16 in 0.4.0) |
-| **117** | parts, modules and breadboards to wire up |
+| **249** | components in the library |
+| **11** | boards, from the Arduino Uno and ESP32 to the Raspberry Pi Pico |
+| **238** | parts, modules, chips and breadboards to wire up |
 | **8** | lesson modules |
-| **9** | categories |
+| **11** | categories |
 | **15** | Arduino libraries understood by the code generator and simulator |
 | **12** | AI providers, plus any OpenAI-compatible endpoint |
 
