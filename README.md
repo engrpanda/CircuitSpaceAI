@@ -42,7 +42,7 @@ Use it two ways. Pick what suits you.
 **Not sure?** Start in the browser to try it, then install the desktop app when you want to flash a real board.
 
 ### Installing the desktop app
-1. Download `CircuitSpace-AI_0.4.0_x64-setup.exe` from the [latest release](https://github.com/engrpanda/CircuitSpaceAI/releases/latest).
+1. Download `CircuitSpace-AI_0.5.0_x64-setup.exe` from the [latest release](https://github.com/engrpanda/CircuitSpaceAI/releases/latest).
 2. Run it. It installs for your user only.
 3. If Windows shows **"Windows protected your PC"**, click **More info → Run anyway**. The beta isn't code-signed yet, so Windows shows this for any new unsigned app.
 4. From now on the app tells you when a new version is out and installs it for you.
@@ -52,7 +52,21 @@ Verify the download by comparing its SHA-256 with `SHA256SUMS.txt` on the releas
 
 ---
 
-## 🚀 New in 0.4.0
+## 🚀 New in 0.5.0
+
+A virtual electronics bench, out now in the browser and the Windows app:
+
+- **Oscilloscope, function generator and multimeter** in the Components panel. The scope has CH1, CH2, GND, MATH, trigger, cursors, measurements and Save PNG; the generator makes sine, square and triangle up to 20 kHz. Each can pop out into its own window, and can be dragged and resized.
+- **Chips, transistors and modules simulate:** 555, logic gates, regulators such as the 7805, transistors, plus LDR and thermistor sensors that react.
+- **Transformer and AC wall-plug cord** for AC to DC supplies, and a regulator that draws its load from its input like a real one.
+- **Electronics lessons e1 to e7** (555 blinker through AC to 5 V supply).
+- **Editable schematic:** text, labels, colours, drawn lines and shapes, wire colours.
+- Faster solver for larger circuits; Save PNG for instrument screens.
+- **A more truthful engine:** coils (inductors), Zener breakdown, bridge rectifiers, and LEDs that glow by the current through them. Motor drivers (L9110, 2 A shield, ULN2003) now show real voltages on the multimeter. The simulator warns about short circuits, supplies wired against each other, resistors over their watts, backwards electrolytics, and an ESP32 now reads its 12-bit analog inputs.
+
+---
+
+## Earlier: 0.4.0
 
 Out now in the browser and the Windows app:
 
