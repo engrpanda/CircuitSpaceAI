@@ -288,14 +288,15 @@ CircuitSpace AI pairs an AI assistant with a real Arduino/ESP32 simulator. Descr
 CircuitSpace AI is built on real hardware artwork and open-source software.
 
 ### Part artwork
-Every board, sensor and module is drawn from real hardware artwork, not stock icons.
+Part of the artwork comes from open-source libraries of real hardware. The rest is original artwork drawn in code for this project, with the help of AI. None of it is stock icons.
 
 | Source | License | Used for |
 |---|---|---|
 | [**wokwi-elements**](https://github.com/wokwi/wokwi-elements) by Wokwi | MIT | Boards, breadboards and common parts, including the Arduino Uno, resistor colour bands and most sensor modules |
 | [**Fritzing**](https://fritzing.org) core parts library | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) | Breadboard-view graphics for the parts wokwi-elements doesn't cover: the KY sensor series, batteries, relays, the DFPlayer Mini, the SIM800L V2 GSM board, diodes and other discretes |
+| **Original artwork** made for CircuitSpace AI, with the help of AI | This project's own | Drawn in code rather than copied from anywhere: the newer boards (ATtiny85, Raspberry Pi Pico and Pico W, the newer ESP32 boards, the Raspberry Pi models) and many newer parts such as chips, transistors and other semiconductors |
 
-The part images in `assets/parts/` are captures of the app's component library, so they include this artwork. Fritzing artwork is reused and credited under the same CC BY-SA 3.0 terms.
+The part images in `assets/parts/` are captures of the app's component library, so they include all of this artwork. Fritzing artwork is reused and credited under the same CC BY-SA 3.0 terms.
 
 ### Built with
 [React](https://react.dev) · [Vite](https://vitejs.dev) · [React Flow](https://reactflow.dev) · [Zod](https://zod.dev) · [Tauri](https://tauri.app) · [PlatformIO](https://platformio.org) · [Supabase](https://supabase.com) · [Vitest](https://vitest.dev)
