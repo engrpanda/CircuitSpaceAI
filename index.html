@@ -423,7 +423,7 @@
 
 <script>
 (async()=>{
-  const data=await (await fetch('assets/parts/all.json')).json();
+  const data=await (await fetch('assets/parts/all.json?v=0.5.0b')).json();
   const order=['Boards','Prototyping','Output','Input','Sensor','Display','Module','Passive','Semiconductor','IC','Power'];
   const track=document.getElementById('track'), chips=document.getElementById('chips');
   const pos=document.getElementById('pos'), fill=document.getElementById('fill'), catname=document.getElementById('catname');
