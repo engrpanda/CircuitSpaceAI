@@ -283,9 +283,9 @@
     <p class="sub"><b>249</b> real components in the app: boards, modules, sensors, displays, motors, chips, transistors, instruments and more. Wire any of them on the canvas and the engine validates the circuit. Browse all <b id="cnt">249</b> below, by category.</p>
     <div class="chips" id="chips" role="tablist" aria-label="Part categories"></div>
     <div class="car">
-      <button class="arrow l" id="prev" aria-label="Previous">‹</button>
+      <button class="arrow l" id="car-prev" aria-label="Previous">‹</button>
       <div class="track" id="track" tabindex="0" aria-label="Parts carousel"></div>
-      <button class="arrow r" id="next" aria-label="Next">›</button>
+      <button class="arrow r" id="car-next" aria-label="Next">›</button>
     </div>
     <div class="meta"><span id="pos">1 / 249</span><div class="bar"><i id="fill"></i></div><span id="catname">All parts</span></div>
   </div>
@@ -453,8 +453,8 @@
   });
   const step=()=>track.firstElementChild.getBoundingClientRect().width+16;
   const page=()=>Math.max(1,Math.floor(track.clientWidth/step()))*step();
-  document.getElementById('next').onclick=()=>{ if(track.scrollLeft+track.clientWidth>=track.scrollWidth-4) track.scrollTo({left:0}); else track.scrollBy({left:page()}) };
-  document.getElementById('prev').onclick=()=>track.scrollBy({left:-page()});
+  document.getElementById('car-next').onclick=()=>{ if(track.scrollLeft+track.clientWidth>=track.scrollWidth-4) track.scrollTo({left:0}); else track.scrollBy({left:page()}) };
+  document.getElementById('car-prev').onclick=()=>track.scrollBy({left:-page()});
   track.addEventListener('scroll',update,{passive:true});
   track.addEventListener('keydown',e=>{if(e.key==='ArrowRight')track.scrollBy({left:step()});if(e.key==='ArrowLeft')track.scrollBy({left:-step()})});
   const car=track.parentElement;
