@@ -66,7 +66,7 @@ A virtual electronics bench, out now in the browser and the Windows app:
 
 ---
 
-## Earlier: 0.4.0
+## Previous release: 0.4.0
 
 Out now in the browser and the Windows app:
 
